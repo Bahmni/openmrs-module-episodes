@@ -11,9 +11,11 @@ package org.openmrs.module.episodes.dao.impl;
 
 import org.junit.Test;
 import org.openmrs.Encounter;
+import org.openmrs.Location;
 import org.openmrs.Patient;
 import org.openmrs.PatientProgram;
 import org.openmrs.api.EncounterService;
+import org.openmrs.api.LocationService;
 import org.openmrs.api.PatientService;
 import org.openmrs.api.ProgramWorkflowService;
 import org.openmrs.module.episodes.Episode;
@@ -49,6 +51,31 @@ public class EpisodeDaoTest extends BaseModuleContextSensitiveTest {
 
     @Autowired
     private PatientService patientService;
+
+    @Autowired
+    private LocationService locationService;
+
+    @Test
+    public void shouldSaveEpisodeWithOrganization() {
+        Location organization = locationService.getLocation(1);
+        Episode episode = new Episode();
+        episode.setOrganization(organization);
+        episodeDAO.save(episode);
+
+        Episode savedEpisode = episodeDAO.get(episode.getId());
+
+        assertThat(savedEpisode.getOrganization(), is(equalTo(organization)));
+    }
+
+    @Test
+    public void shouldSaveEpisodeWithoutOrganization() {
+        Episode episode = new Episode();
+        episodeDAO.save(episode);
+
+        Episode savedEpisode = episodeDAO.get(episode.getId());
+
+        assertThat(savedEpisode.getOrganization(), is(nullValue()));
+    }
 
     @Test
     public void shouldCreateANewEpisode() {

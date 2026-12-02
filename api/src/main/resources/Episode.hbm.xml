@@ -68,6 +68,8 @@
 
         <many-to-one name="careManager" class="org.openmrs.Provider" column="care_manager" />
 
+        <many-to-one name="organization" class="org.openmrs.Location" column="org_id" not-null="false" />
+
         <set name="statusHistory" cascade="all-delete-orphan" table="episode_status_history">
             <key column="episode_id"/>
             <one-to-many class="org.openmrs.module.episodes.EpisodeStatusHistory"/>
