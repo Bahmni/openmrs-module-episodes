@@ -329,4 +329,21 @@
                                  referencedTableName="users" referencedColumnNames="user_id" />
     </changeSet>
 
+    <changeSet id="EOC-20261130-1200" author="kousalyapt">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="episode"/>
+            <not>
+                <columnExists tableName="episode" columnName="org_id"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="episode">
+            <column name="org_id" type="int">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        <addForeignKeyConstraint constraintName="episode_org_id_fk"
+                                 baseTableName="episode" baseColumnNames="org_id"
+                                 referencedTableName="location" referencedColumnNames="location_id"/>
+    </changeSet>
+
 </databaseChangeLog>

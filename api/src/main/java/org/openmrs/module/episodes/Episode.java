@@ -12,6 +12,7 @@ package org.openmrs.module.episodes;
 import org.openmrs.BaseCustomizableData;
 import org.openmrs.Concept;
 import org.openmrs.Encounter;
+import org.openmrs.Location;
 import org.openmrs.Patient;
 import org.openmrs.PatientProgram;
 import org.openmrs.Provider;
@@ -35,6 +36,15 @@ public class Episode extends BaseCustomizableData<EpisodeAttribute> {
     private Set<EpisodeStatusHistory> statusHistory = new HashSet<>();
     private Provider careManager;
     private Set<Visit> visits = new HashSet<>();
+    private Location organization;
+
+    public Location getOrganization() {
+        return organization;
+    }
+
+    public void setOrganization(Location organization) {
+        this.organization = organization;
+    }
 
     public Status getStatus() {
         return status;
